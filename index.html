@@ -260,18 +260,31 @@ h2{font-size:clamp(22px,3.6vw,34px);margin-bottom:18px}
 </section>
 
 <style>
-.big{font-size:clamp(64px,14vw,150px);font-weight:800;line-height:.9;color:var(--lime);letter-spacing:-.03em}
-.ver{margin:8px 0 18px;font-size:13px;color:var(--mute)}
-.marks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 26px}
-.marks b{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px}
+.fin h2{font-size:clamp(26px,4.4vw,44px);max-width:16em;margin-bottom:10px}
+.fin h2 span{color:var(--lime)}
+.fin .sub{margin:0 0 24px}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:760px}
+.pil div{padding:16px;text-align:left;border-top:4px solid var(--lime)}
+.pil b{display:block;font-size:15px;color:#fff;margin-bottom:4px}
+.pil span{font-size:13px;color:var(--mute);line-height:1.4}
+@media(max-width:600px){.pil{grid-template-columns:1fr}}
+.sig{display:flex;align-items:center;gap:12px;margin:26px 0 6px;text-align:left}
+.sig i{width:44px;height:44px;border-radius:50%;background:var(--lime);color:#0b2a3c;display:grid;place-items:center;font:800 16px Montserrat;font-style:normal}
+.sig b{display:block;font-size:15px}.sig div>span{font-size:13px;color:var(--mute)}
+.marks{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;margin:14px 0 20px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
 .ghost{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px 20px;min-height:44px;font-weight:700}
 </style>
-<section class="scene" id="s9" aria-label="Cierre">
- <div class="big">2027</div>
- <div class="ver mono">v2027.01 · estable</div>
- <h2>Gracias, <span id="nm2">equipo</span>.</h2>
- <p class="sub" style="margin-top:0">Una visión clara y objetivos definidos para 2027. Nos vemos en la reunión para afinarlo <span id="jt">juntas</span>.</p>
- <div class="marks"><b>NUMED</b><b>NUMED CARE</b><b>NUMED DERM</b><b>MARAL</b></div>
+<section class="scene fin" id="s9" aria-label="Cierre">
+ <div class="kick">EN RESUMEN</div>
+ <h2>En 2027, más digitales y <span>más cerca de cada paciente.</span></h2>
+ <p class="sub">Tres compromisos del área de Tecnología y Mercadeo para todo NUMED.</p>
+ <div class="pil pop">
+  <div class="box"><b>Plataformas fuertes</b><span>NUMED ARM, Salvus y webs optimizadas, con mantenimiento preventivo.</span></div>
+  <div class="box"><b>Marcas con presencia constante</b><span>Contenido planificado todo el año y más campañas para cada marca.</span></div>
+  <div class="box"><b>Equipo y procesos más ágiles</b><span>Personal capacitado e IA que automatiza las tareas repetitivas.</span></div>
+ </div>
+ <div class="sig"><i>NG</i><div><b>Nicole Garcia</b><span>Tecnología y Mercadeo</span></div></div>
+ <div class="marks"><span>NUMED</span><span>NUMED CARE</span><span>NUMED DERM</span><span>MARAL</span></div>
  <button class="ghost" id="again">Ver de nuevo</button>
 </section>
 </main>
@@ -291,7 +304,7 @@ h2{font-size:clamp(22px,3.6vw,34px);margin-bottom:18px}
 {
 const $=i=>document.getElementById(i);
 const NAMES={heyliana:'Heyliana',lizbeth:'Lizbeth',maria:'María',jeimi:'Jeimi',angela:'Angela',equipo:'Equipo',doctores:'Doctores'};
-function setName(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const n=NAMES[h]||'Equipo';$('nm').textContent=n;$('tg').textContent=n;$('nm2').textContent=n==='Equipo'?'equipo':n;$('jt').textContent=n==='Doctores'?'juntos':'juntas'}
+function setName(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const n=NAMES[h]||'Equipo';$('nm').textContent=n;$('tg').textContent=n}
 setName();addEventListener('hashchange',setName);
 const stag=(el,step=.12,start=.25)=>[...el.children].forEach((c,i)=>c.style.transitionDelay=(start+i*step)+'s');
 
@@ -401,6 +414,7 @@ const KPI=[
  ['web','Webs y ventas en línea','Velocidad y visitas de las webs, y ventas del e-commerce de MARAL.'],
  ['tool','Incidencias tecnológicas','Fallas, tiempo de respuesta y mantenimientos realizados a tiempo.']];
 $('kpi').innerHTML=KPI.map(([k,b,s])=>`<div class="box"><svg viewBox="0 0 34 34" fill="none" stroke="#a7ca3f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg><div><b>${b}</b><span>${s}</span></div></div>`).join('');stag($('kpi'),.1);
+stag(document.querySelector('.pil'),.15,.3);
 
 /* escenas */
 const S=[...document.querySelectorAll('.scene')],N=S.length;let cur=0,timers=[];

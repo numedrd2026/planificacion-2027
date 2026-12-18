@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tecnología y Mercadeo · Planificación 2027</title>
+<meta name="description" content="Planificación Estratégica 2027 del área de Tecnología y Mercadeo de NUMED, NUMED CARE, NUMED DERM y MARAL.">
+<meta property="og:title" content="Planificación Estratégica 2027 · Tecnología y Mercadeo">
+<meta property="og:description" content="Propuesta del área de Tecnología y Mercadeo para NUMED, NUMED CARE, NUMED DERM y MARAL.">
+<meta name="theme-color" content="#071a27">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071a27;--card:#0e2a3c;--line:#1f4259;--ink:#eef5f8;--mute:#93aebd;--lime:#a7ca3f;--blue:#104868;--sky:#5fa3c7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#0f3550 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+
+<style>
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;z-index:4}
+.logo{font-weight:800;font-size:15px;letter-spacing:.04em;background:#fff;color:var(--blue);border-radius:10px;padding:6px 12px}
+.logo b{color:#7fa22a}
+.snd{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(14,42,60,.7);color:var(--ink);display:none;place-items:center}
+.snd svg{width:20px;height:20px}
+.stage{position:fixed;inset:0;display:grid;place-items:center;padding:76px 18px 96px}
+.scene{grid-area:1/1;width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .55s,transform .55s,visibility .55s}
+.scene.on{opacity:1;visibility:visible;transform:none}
+.kick{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--lime);margin-bottom:14px}
+h1,h2{margin:0;font-weight:800;line-height:1.1}
+h1{font-size:clamp(30px,5.4vw,52px)}
+h2{font-size:clamp(24px,3.8vw,36px);margin-bottom:18px}
+.sub{color:var(--mute);margin:14px 0 0;max-width:34em}
+</style>
+<header class="top"><span class="logo">NUMED <b>·</b> TEC</span><button class="snd" id="snd" aria-label="Silenciar sonido"></button></header>
+
+<main class="stage" id="stage">
+
+<style>
+.gift{position:relative;width:min(180px,44vw);aspect-ratio:3/4;margin:26px 0 30px;cursor:pointer;background:none;border:0;padding:0;perspective:1400px;transition:transform .3s}
+.gift:hover{transform:translateY(-4px) rotate(-1deg)}
+.page,.cover{position:absolute;inset:0;border-radius:6px 14px 14px 6px}
+.page{background:repeating-linear-gradient(#f6f1e6 0 21px,#d9d3c4 21px 22px);background-color:#f6f1e6;box-shadow:0 24px 50px rgba(0,0,0,.45);padding:22px 18px;text-align:left;color:#173a50}
+.page b{display:inline-block;font-size:14px;background:linear-gradient(transparent 55%,#f7a8d0 55%);margin-bottom:10px}
+.page i{display:block;height:6px;border-radius:3px;background:#c9d6dd;margin:15px 0;width:80%}.page i+i{width:62%}.page i+i+i{width:72%}
+.cover{background:linear-gradient(90deg,#0c3a55 0 9%,#104868 9%);box-shadow:0 24px 50px rgba(0,0,0,.45),inset -2px 0 0 rgba(255,255,255,.08);transform-origin:left center;transition:transform 1s cubic-bezier(.6,.05,.3,1);transform-style:preserve-3d;backface-visibility:hidden;display:grid;place-items:center}
+.band{position:absolute;top:-2px;bottom:-2px;right:22px;width:12px;background:#a7ca3f;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.15);transition:transform .45s,opacity .45s}
+.rib{position:absolute;bottom:-26px;left:46%;width:12px;height:38px;background:#8a2d3b;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.tag{background:#f6f1e6;color:#173a50;border-radius:8px;padding:12px 14px;text-align:left;font-size:11px;line-height:1.35;width:72%;margin-left:6%;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.tag strong{display:block;font-size:17px;font-weight:800;color:var(--blue);line-height:1.1;margin-bottom:4px}
+.tag strong span{color:#7fa22a}
+.tag b{display:block;font-size:13px;color:var(--blue);margin-top:6px}
+.tag .mono{font-size:10px;color:#4f6573}
+.opened .band{transform:translateX(30px);opacity:0}
+.opened .cover{transform:rotateY(-165deg);transition-delay:.25s}
+.cta{border:0;background:var(--lime);color:#0b2a3c;font-weight:800;border-radius:14px;padding:15px 30px;min-height:48px;box-shadow:0 10px 30px rgba(167,202,63,.3);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+.hint{margin-top:14px;font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.hint svg{width:16px;height:16px}
+</style>
+<section class="scene on" id="s0" aria-label="Portada">
+ <div class="kick" style="text-transform:uppercase">Hola, <span id="nm">Equipo</span></div>
+ <h1>Planificación Estratégica 2027</h1>
+ <p class="sub" style="font-size:clamp(16px,2.2vw,19px);color:#cfe0e8">Propuesta del área de <b style="color:#fff">Tecnología y Mercadeo</b> para NUMED, NUMED CARE, NUMED DERM y MARAL.</p>
+ <button class="gift" id="gift" aria-label="Abrir la planificación">
+  <span class="page"><b>Planificación 2027</b><i></i><i></i><i></i></span>
+  <span class="rib"></span>
+  <span class="cover"><span class="tag"><strong>Planificación <span>2027</span></strong>Tecnología y Mercadeo<b>NUMED · CARE · DERM · MARAL</b><span class="mono">Para: <span id="tg">Equipo</span> · De: Nicole</span></span></span>
+  <span class="band"></span>
+ </button>
+ <button class="cta" id="open">Abrir planificación</button>
+ <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>4 puntos · unos 3 minutos · mejor con sonido</div>
+</section>
+
+<style>
+.term{width:100%;max-width:640px;background:#0a1f2d;border:1px solid var(--line);border-radius:16px;text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#e2665f}.bar i+i{background:#e8b84a}.bar i+i+i{background:#a7ca3f;margin-right:8px}
+.code{padding:18px 18px 22px;font-size:clamp(13px,2vw,15.5px);line-height:1.9;min-height:240px;white-space:pre-wrap}
+.code .p{color:var(--lime)}.code .ok{color:var(--lime)}.code .m{color:var(--mute)}.code .y{color:#e8b84a}
+.cur{display:inline-block;width:8px;height:1.1em;background:var(--lime);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.bot{display:flex;align-items:center;gap:12px;margin-top:26px;align-self:flex-start;opacity:0;transform:translateY(10px);transition:.5s}
+.bot.on{opacity:1;transform:none}
+.bot svg{width:62px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.bub{background:#f6f1e6;color:#173a50;font-weight:700;font-size:14px;border-radius:14px;padding:10px 14px;position:relative}
+.bub::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:#f6f1e6;border-left:0}
+</style>
+<section class="scene" id="s1" aria-label="Índice">
+ <div class="kick">ÍNDICE</div>
+ <h2>Esto es lo que vas a ver</h2>
+ <div class="term"><div class="bar"><i></i><i></i><i></i><span class="mono">planificacion-2027 — índice</span></div><div class="code mono" id="code"></div></div>
+ <div class="bot" id="bot">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="44" height="36" rx="12" fill="#a7ca3f"/><rect x="18" y="26" width="28" height="14" rx="7" fill="#0b2a3c"/><circle cx="26" cy="33" r="3" fill="#a7ca3f"/><circle cx="38" cy="33" r="3" fill="#a7ca3f"/><path d="M32 16V8" stroke="#a7ca3f" stroke-width="3"/><circle cx="32" cy="7" r="4" fill="#5fa3c7"/><rect x="4" y="28" width="6" height="12" rx="3" fill="#8eb02c"/><rect x="54" y="28" width="6" height="12" rx="3" fill="#8eb02c"/></svg>
+  <span class="bub">Son 4 puntos. Toca “Siguiente” para empezar.</span>
+ </div>
+</section>
+
+<style>
+.card{width:100%;max-width:680px;background:rgba(14,42,60,.85);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:left;backdrop-filter:blur(6px)}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ch h2{margin:0}
+.ch small{color:var(--mute);font-size:12px}
+.lead{color:#cfe0e8;border-left:4px solid var(--lime);padding-left:14px;margin:0 0 18px;font-weight:500}
+.brs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.brs span{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:11px;color:var(--mute);line-height:1.3}
+.brs b{display:block;font-size:13px;color:var(--ink)}
+@media(max-width:600px){.brs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rel{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rel li{display:flex;gap:12px;align-items:flex-start;opacity:0;transform:translateX(-12px);transition:.45s}
+.on .rel li{opacity:1;transform:none}
+.rel em{flex:none;font-style:normal;font-size:11px;font-weight:600;border-radius:6px;padding:3px 7px;margin-top:2px;background:rgba(167,202,63,.15);color:var(--lime);min-width:52px;text-align:center}
+</style>
+<section class="scene" id="s2" aria-label="Situación actual">
+ <div class="card">
+  <div class="ch"><h2>Notas de la versión 2026</h2><small class="mono">1. situación actual del área</small></div>
+  <p class="lead">Durante 2026 trabajamos en diferentes iniciativas orientadas a la digitalización, la innovación y el posicionamiento de las marcas.</p>
+  <div class="brs"><span><b>NUMED</b>Clínica</span><span><b>NUMED CARE</b>Programas corporativos</span><span><b>NUMED DERM</b>Estética</span><span><b>MARAL</b>Distribuidora</span></div>
+  <ul class="rel" id="rel"></ul>
+ </div>
+</section>
+
+<style>
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:820px}
+.fl{all:unset;box-sizing:border-box;cursor:pointer;perspective:900px;min-height:156px;display:block}
+.fl:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:16px}
+.in{position:relative;min-height:156px;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fl[aria-pressed=true] .in{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;border-radius:16px;padding:16px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.f1{background:rgba(14,42,60,.9);border:1px solid var(--line)}
+.f2{background:var(--lime);color:#0b2a3c;transform:rotateY(180deg)}
+.fa small{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.f2 small{color:#24470f}.f2 b{font-size:15px}
+.fa b{font-size:17px;line-height:1.25}
+.fa span{font-size:12px;color:var(--mute)}.f2 span{color:#24470f;font-weight:600;line-height:1.4}
+.tip{color:var(--mute);font-size:13px;margin:0 0 16px}
+@media(max-width:700px){.flips{grid-template-columns:repeat(2,minmax(0,1fr))}.fl,.in{min-height:160px}.fa{padding:12px}.fa b{font-size:15px}.f2 b{font-size:13px}.f2 span{font-size:11px}}
+</style>
+<section class="scene" id="s3" aria-label="Necesidades y propuestas">
+ <div class="kick">2. NECESIDADES, OPORTUNIDADES Y PROPUESTAS</div>
+ <h2>Lo que necesitamos, y cómo lo resolvemos en 2027</h2>
+ <p class="tip">Toca cada necesidad para ver su propuesta.</p>
+ <div class="flips" id="flips"></div>
+</section>
+
+<style>
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:12px;width:100%;max-width:560px}
+.todo li{display:flex;align-items:center;gap:16px;background:rgba(14,42,60,.85);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-align:left;font-weight:700;font-size:clamp(16px,2.4vw,20px);transition:border-color .4s,background .4s}
+.todo .bx{flex:none;width:30px;height:30px;border-radius:8px;border:2.5px solid var(--lime);display:grid;place-items:center;transition:background .3s}
+.todo .bx svg{width:18px;height:18px;stroke:#0b2a3c;stroke-width:3.5;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .15s}
+.todo li.ck{border-color:var(--lime);background:rgba(167,202,63,.1)}
+.todo li.ck .bx{background:var(--lime)}.todo li.ck .bx svg{stroke-dashoffset:0}
+</style>
+<section class="scene" id="s4" aria-label="Proyectos estratégicos">
+ <div class="kick">3. PROYECTOS ESTRATÉGICOS 2027</div>
+ <h2>Lo que vamos a construir</h2>
+ <ul class="todo" id="todo"></ul>
+</section>
+
+<style>
+.big{font-size:clamp(64px,14vw,150px);font-weight:800;line-height:.9;color:var(--lime);letter-spacing:-.03em}
+.ver{margin:8px 0 18px;font-size:13px;color:var(--mute)}
+.marks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0 26px}
+.marks b{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px}
+.ghost{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px 20px;min-height:44px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;max-width:860px}
+.tl li{background:rgba(14,42,60,.85);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;opacity:0;transform:translateY(12px);transition:.45s}
+.on .tl li{opacity:1;transform:none}
+.tl em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--lime);margin-bottom:8px}
+.tl b{display:block;font-size:15px;line-height:1.3;margin-bottom:6px}
+.tl span{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.yr{margin-top:14px;font-size:13px;color:var(--mute)}.yr b{color:var(--ink)}
+@media(max-width:700px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.tl li{padding:12px}.tl span{font-size:12px}}
+</style>
+<section class="scene" id="s6" aria-label="Prioridades 2027">
+ <div class="kick">4. PRIORIDADES Y OBJETIVOS 2027</div>
+ <h2>Nuestro año, trimestre a trimestre</h2>
+ <ol class="tl" id="tl"></ol>
+ <p class="yr"><b>Todo el año:</b> mantenimiento preventivo y seguimiento mensual de resultados.</p>
+</section>
+
+<section class="scene" id="s5" aria-label="Cierre">
+ <div class="big">2027</div>
+ <div class="ver mono">v2027.01 · estable</div>
+ <h2>Gracias, <span id="nm2">equipo</span>.</h2>
+ <p class="sub" style="margin-top:0">Una visión clara y objetivos definidos para 2027. Nos vemos en la reunión para afinarlo <span id="jt">juntas</span>.</p>
+ <div class="marks"><b>NUMED</b><b>NUMED CARE</b><b>NUMED DERM</b><b>MARAL</b></div>
+ <button class="ghost" id="again">Ver de nuevo</button>
+</section>
+</main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:center;align-items:center;gap:16px;padding:18px;z-index:4}
+.dots{display:flex;gap:6px}
+.dots i{width:26px;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--lime)}
+.nb{border:1px solid var(--line);background:rgba(14,42,60,.8);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;font-size:14px;white-space:nowrap}
+.nb:disabled{opacity:.35;cursor:default}
+@media(max-width:520px){.nav{gap:10px;padding:14px}.dots i{width:14px}.code{min-height:0}}
+</style>
+<nav class="nav" id="nav"><button class="nb" id="prev" aria-label="Escena anterior">‹</button><div class="dots" id="dots"></div><button class="nb" id="next">Siguiente ›</button></nav>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const NAMES={heyliana:'Heyliana',lizbeth:'Lizbeth',maria:'María',jeimi:'Jeimi',equipo:'Equipo',doctores:'Doctores'};
+function setName(){const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const n=NAMES[h]||'Equipo';$('nm').textContent=n;$('tg').textContent=n;$('nm2').textContent=n==='Equipo'?'equipo':n;$('jt').textContent=n==='Doctores'?'juntos':'juntas'}
+setName();addEventListener('hashchange',setName);
+
+/* partículas */
+const cv=$('fx'),cx=cv.getContext('2d'),R=matchMedia('(prefers-reduced-motion:reduce)').matches;let W,H,dots=[],burst=[];
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+const cols=['#a7ca3f','#ffffff','#5fa3c7','#e8b84a'];
+for(let i=0;i<70;i++)dots.push({x:Math.random(),y:Math.random(),r:Math.random()*2.6+.6,v:Math.random()*.00025+.00008,c:cols[i%4],ring:Math.random()<.35,a:Math.random()*.5+.25});
+function pop(x,y,n=90){for(let i=0;i<n;i++){const t=Math.random()*Math.PI*2,s=Math.random()*7+2;burst.push({x,y,vx:Math.cos(t)*s,vy:Math.sin(t)*s-3,l:1,c:cols[i%4],r:Math.random()*4+2})}}
+function loop(){cx.clearRect(0,0,W,H);const d=devicePixelRatio;
+ for(const p of dots){if(!R)p.y-=p.v;if(p.y<-.02)p.y=1.02;cx.globalAlpha=p.a;const X=p.x*W,Y=p.y*H;cx.beginPath();cx.arc(X,Y,p.r*d*(p.ring?3:1),0,7);if(p.ring){cx.strokeStyle='#cfe0e8';cx.lineWidth=d;cx.stroke()}else{cx.fillStyle=p.c;cx.fill()}}
+ burst=burst.filter(b=>b.l>0);for(const b of burst){b.x+=b.vx*d;b.y+=b.vy*d;b.vy+=.18;b.l-=.012;cx.globalAlpha=Math.max(b.l,0);cx.fillStyle=b.c;cx.fillRect(b.x,b.y,b.r*d,b.r*d*.6)}
+ cx.globalAlpha=1;requestAnimationFrame(loop)}
+loop();
+
+/* sonido */
+let ac=null,mute=false;
+const snd=$('snd'),ico=m=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/>${m?'<path d="m16 9 6 6m0-6-6 6"/>':'<path d="M15.5 8.5a5 5 0 0 1 0 7"/>'}</svg>`;
+snd.innerHTML=ico(false);
+snd.addEventListener('click',()=>{mute=!mute;snd.innerHTML=ico(mute);snd.setAttribute('aria-label',mute?'Activar sonido':'Silenciar sonido')});
+function tone(f,t=0,d=.35,v=.08,type='sine'){if(!ac||mute)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.05)}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.6,.07,'triangle'));
+const tick=()=>tone(1800,0,.03,.02,'square');
+const ding=()=>{tone(880,0,.25,.06);tone(1320,.06,.3,.05)};
+
+/* escenas */
+const S=[...document.querySelectorAll('.scene')],N=S.length;let cur=0,timers=[];
+$('dots').innerHTML=S.slice(1).map(()=>'<i></i>').join('');
+const clear=()=>{timers.forEach(clearTimeout);timers=[]},later=(f,t)=>timers.push(setTimeout(f,R?0:t));
+function go(i){clear();S[cur].classList.remove('on');cur=i;S[i].classList.add('on');
+ $('nav').style.display=i?'flex':'none';snd.style.display=i?'grid':'none';
+ [...$('dots').children].forEach((d,k)=>d.classList.toggle('on',k<=i-1));
+ $('prev').disabled=i<=1;$('next').style.visibility=i===N-1?'hidden':'visible';
+ enter[i]&&enter[i]()}
+$('next').addEventListener('click',()=>{if(cur<N-1){tone(660,0,.12,.04);go(cur+1)}});
+$('prev').addEventListener('click',()=>{if(cur>1)go(cur-1)});
+addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowRight'&&cur<N-1)go(cur+1);if(e.key==='ArrowLeft'&&cur>1)go(cur-1)});
+function open(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ $('gift').classList.add('opened');chime();const r=$('gift').getBoundingClientRect();setTimeout(()=>pop((r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio,70),R?0:700);
+ setTimeout(()=>go(1),R?0:1700)}
+$('gift').addEventListener('click',open);$('open').addEventListener('click',open);
+$('again').addEventListener('click',()=>{$('gift').classList.remove('opened');go(0)});
+
+/* índice */
+const T=[
+ ['<span class="p">Tecnología y Mercadeo · 2027</span>',''],
+ ['1. Situación actual del área ','<span class="ok">✓</span>'],
+ ['2. Necesidades y propuestas ','<span class="ok">✓</span>'],
+ ['3. Proyectos estratégicos ','<span class="ok">✓</span>'],
+ ['4. Prioridades por trimestre ','<span class="ok">✓</span>'],
+ ['<span class="y">Listo. ¡Empecemos!</span>','']];
+const enter={};
+enter[1]=()=>{const c=$('code');c.innerHTML='';$('bot').classList.remove('on');let html='',li=0;
+ function line(){if(li>=T.length){c.innerHTML=html+'<span class="cur"></span>';later(()=>{$('bot').classList.add('on');ding()},400);return}
+  const[txt,end]=T[li],plain=txt.replace(/<[^>]+>/g,'');let k=0;
+  const step=()=>{k+=li?3:2;const vis=k>=plain.length?txt:esc(plain.slice(0,k));c.innerHTML=html+(li?'<span class="m">':'')+vis+(li?'</span>':'')+'<span class="cur"></span>';tick();
+   if(k<plain.length)later(step,22);else later(()=>{html+=(li?'<span class="m">':'')+txt+(li?'</span>':'')+(end?(' '+'.'.repeat(Math.max(2,(innerWidth<520?30:40)-plain.length))+' '+end):'')+'\n';li++;line()},li?260:420)};
+  step()}
+ line()};
+const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+
+/* 1. situación actual */
+const REL=[['WEB','Gestión de la presencia digital de NUMED, NUMED CARE, NUMED DERM y MARAL.'],['IA','Implementamos la inteligencia artificial en diferentes proyectos.'],['EXP','Creamos experiencias tecnológicas como la Edad Biológica.'],['DOC','Digitalización de formularios y consentimientos informados.']];
+$('rel').innerHTML=REL.map(([t,d],i)=>`<li style="transition-delay:${.35+i*.18}s"><em class="mono">${t}</em><span>${d}</span></li>`).join('');
+
+/* 2. necesidades y propuestas */
+const NE=[['Capacitación','Talleres por área y guías cortas de cada herramienta digital.'],['Optimización de las páginas web','Mejorar velocidad, SEO y formularios de contacto en las webs de cada marca.'],['Mantenimiento tecnológico','Calendario preventivo mensual de equipos, respaldos y licencias.'],['Plantear bien las marcas (contenido)','Calendario anual de contenido por marca, revisado cada mes.'],['Aprovechar la base de datos','Segmentar pacientes en el CRM y lanzar campañas de seguimiento.'],['Innovación para NUMED DERM','Desarrollar la app de NUMED DERM pensada para el paciente.']];
+const META=['100% del personal capacitado en el T1.','Todas las webs cargan en menos de 3 segundos.','Cero paradas por falta de mantenimiento.','12 meses de contenido planificado por marca.','Una campaña de seguimiento al mes desde el T3.','Primera versión de la app lista en el T3.'];
+const fl=$('flips');
+fl.innerHTML=NE.map(([n,p],i)=>`<button class="fl" aria-pressed="false" aria-label="${n}"><div class="in"><div class="fa f1"><small>NECESIDAD</small><b>${n}</b><span>Toca para ver la propuesta</span></div><div class="fa f2"><small>PROPUESTA 2027</small><b>${p}</b><span>Meta: ${META[i]}</span></div></div></button>`).join('');
+fl.addEventListener('click',e=>{const b=e.target.closest('.fl');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(on){ding();const r=b.getBoundingClientRect();pop((r.left+r.width/2)*devicePixelRatio,(r.top+r.height/2)*devicePixelRatio,24)}});
+
+/* 3. proyectos */
+const PR=['NUMED ARM','Saluus','NUMED DERM','Nueva web e-commerce de MARAL','Implementación de la inteligencia artificial y automatización'];
+const td=$('todo');td.innerHTML=PR.map(p=>`<li><span class="bx"><svg viewBox="0 0 20 20"><path d="M4 10.5 8.5 15 16 6"/></svg></span>${p}</li>`).join('');
+enter[4]=()=>{const L=[...td.children];L.forEach(l=>l.classList.remove('ck'));L.forEach((l,i)=>later(()=>{l.classList.add('ck');ding();const r=l.querySelector('.bx').getBoundingClientRect();pop((r.left+15)*devicePixelRatio,(r.top+15)*devicePixelRatio,30)},700+i*650))};
+
+/* 4. prioridades */
+const TL=[['T1 · Ene–Mar','Equipo y contenido','Capacitación del personal y calendario anual de contenido de las 4 marcas.'],['T2 · Abr–Jun','Webs más fuertes','Optimización de las páginas web y avance de NUMED ARM y Saluus.'],['T3 · Jul–Sep','NUMED DERM','Desarrollo de la app y campañas con la base de datos segmentada.'],['T4 · Oct–Dic','IA y automatización','Automatizar procesos clave y medir resultados para 2028.']];
+$('tl').innerHTML=TL.map(([q,t,d],i)=>`<li style="transition-delay:${.3+i*.18}s"><em class="mono">${q}</em><b>${t}</b><span>${d}</span></li>`).join('');
+enter[6]=()=>{later(()=>{chime();pop(W/2,H*.35,160)},300)};
+}
+</script>
+</body>
+</html>
